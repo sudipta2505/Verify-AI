@@ -1,0 +1,10 @@
+fastapi
+uvicorn[standard]
+sqlalchemy>=2
+psycopg[binary]
+transformers
+torch
+httpx
+sentencepiece
+pytest
+trafilatura

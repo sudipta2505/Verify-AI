@@ -1,0 +1,12 @@
+# Never put secrets, data or build leftovers into the image.
+**/.env
+**/*.db
+**/.cache
+**/logs
+**/node_modules
+**/__pycache__
+**/eval_results*
+frontend/dist
+backend/static
+.git
+.claude

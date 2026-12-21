@@ -1,0 +1,11 @@
+node_modules/
+dist/
+__pycache__/
+*.pyc
+.venv/
+.env
+*.db
+.cache/
+backend/static/
+logs/
+backend/nli_models/
