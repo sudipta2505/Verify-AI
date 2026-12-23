@@ -109,12 +109,58 @@ function Share({ r }) {
   )
 }
 
+function DownloadReport({ r }) {
+  const [downloaded, setDownloaded] = useState(false)
+
+  const download = () => {
+    const report = {
+      generated_at: new Date().toISOString(),
+      product: 'Verify AI',
+      overall_verdict: r.overall_verdict,
+      answer: r.answer,
+      summary: r.summary || r.verdict_summary,
+      input: r.text,
+      claims: (r.claims || []).map(({ claim, label, confidence, reason, evidence }) => ({
+        claim, label, confidence, reason,
+        evidence: (evidence || []).map(({ title, url, text, snippet, source }) => ({ title, url, text: text || snippet, source })),
+      })),
+      fact_checks: r.fact_checks || [],
+    }
+    const blob = new Blob([JSON.stringify(report, null, 2)], { type: 'application/json' })
+    const url = URL.createObjectURL(blob)
+    const link = document.createElement('a')
+    link.href = url
+    link.download = `verify-ai-report-${new Date().toISOString().slice(0, 10)}.json`
+    document.body.appendChild(link)
+    link.click()
+    link.remove()
+    URL.revokeObjectURL(url)
+    setDownloaded(true)
+    window.setTimeout(() => setDownloaded(false), 2500)
+  }
+
+  return (
+    <div className="min-w-0 flex-1">
+      <div className="text-sm font-semibold">Keep a copy</div>
+      <div className="mt-2 flex flex-wrap items-center gap-2">
+        <button type="button" onClick={download}
+          className="inline-flex items-center gap-1.5 rounded-xl bg-white px-3 py-2 text-sm font-semibold text-slate-700 ring-1 ring-line transition hover:ring-slate-300">
+          <Icon name="download" className="h-4 w-4" /> Download report
+        </button>
+        {downloaded && <span className="text-sm text-emerald-700">Report downloaded.</span>}
+      </div>
+      <p className="mt-2 text-xs text-mut">Downloads a private JSON copy with the verdict, claims and evidence links.</p>
+    </div>
+  )
+}
+
 export default function ResultActions({ r }) {
   if (r.shared || (r.id == null && !r.result_key)) return null
   return (
-    <div className="glass flex flex-col gap-6 rounded-2xl p-5 sm:flex-row">
+    <div className="glass flex flex-col gap-6 rounded-2xl p-5 sm:flex-row sm:flex-wrap">
       <Feedback r={r} />
       <Share r={r} />
+      <DownloadReport r={r} />
     </div>
   )
 }

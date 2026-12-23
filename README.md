@@ -3,6 +3,8 @@
 React + Vite + Tailwind frontend, FastAPI + SQLAlchemy backend, and Hugging Face text models.
 Pages: Landing, Sign up, Log in, Dashboard, Verify, History, Profile (+ 404).
 
+Built by **Sudipta Das**. Verify AI provides explainable claim checks with source evidence, shareable results, feedback collection, and downloadable JSON verification reports.
+
 ## Run locally (two terminals)
 ```
 cd backend  && pip install -r requirements.txt && uvicorn main:app --reload      # http://127.0.0.1:8000
