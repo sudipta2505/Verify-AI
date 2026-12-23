@@ -32,6 +32,7 @@ const paths = {
   thumbDown: 'M7 13V4H4v9h3z M7 13l4 8a2 2 0 0 0 2-2v-4h5.5a2 2 0 0 0 2-2.3l-1.2-7A2 2 0 0 0 17.3 4H7',
   share: 'M18 8a3 3 0 1 0 0-6 3 3 0 0 0 0 6z M6 15a3 3 0 1 0 0-6 3 3 0 0 0 0 6z M18 22a3 3 0 1 0 0-6 3 3 0 0 0 0 6z M8.6 13.5l6.8 4 M15.4 6.5l-6.8 4',
   copy: 'M9 9h11v11H9z M5 15H4V4h11v1',
+  download: 'M12 3v12 M7 10l5 5 5-5 M5 21h14',
   image: 'M4 5h16v14H4z M4 16l5-5 4 4 3-3 4 4 M15.5 9.5h.01',
 }
 export function Icon({ name, className = 'h-5 w-5', strokeWidth = 2 }) {
